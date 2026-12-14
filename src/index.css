@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Sora:wght@400;450;550&display=swap');
+
+:root {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Sora', system-ui, sans-serif;
+
+  --bg: #12151a;
+  --bg-deep: #0c0e12;
+  --ink: #e8e2d6;
+  --ink-soft: #c9c2b4;
+  --muted: #9a9388;
+  --faint: #6d675e;
+  --line: rgba(232, 226, 214, 0.1);
+  --track: rgba(232, 226, 214, 0.16);
+
+  color-scheme: dark;
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background:
+    radial-gradient(1200px 700px at 15% -10%, rgba(90, 120, 130, 0.18), transparent 55%),
+    radial-gradient(900px 600px at 90% 10%, rgba(160, 90, 50, 0.1), transparent 50%),
+    linear-gradient(165deg, #161a20 0%, var(--bg-deep) 45%, #0a0c10 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(126, 184, 201, 0.35);
+  color: var(--ink);
+}
