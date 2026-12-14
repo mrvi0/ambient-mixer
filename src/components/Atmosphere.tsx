@@ -42,7 +42,7 @@ export function Atmosphere({ active, playing }: Props) {
 
       const levels = activeRef.current
       const isPlaying = playingRef.current
-      const rain = isPlaying ? (levels.rain ?? 0) : 0
+      const rain = isPlaying ? Math.max(levels.rain ?? 0, levels.roof ?? 0) : 0
       const fire = isPlaying ? (levels.fire ?? 0) : 0
       const ocean = isPlaying ? (levels.ocean ?? 0) : 0
       const wind = isPlaying ? (levels.wind ?? 0) : 0

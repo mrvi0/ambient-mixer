@@ -10,11 +10,13 @@ const initial = engine.getState()
 export default function App() {
   const [playing, setPlaying] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [master, setMaster] = useState(initial.master)
   const [layers, setLayers] = useState(initial.layers)
 
   const toggle = useCallback(async () => {
     setBusy(true)
+    setError(null)
     try {
       if (playing) {
         engine.stop()
@@ -23,6 +25,9 @@ export default function App() {
         await engine.start()
         setPlaying(true)
       }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not start audio')
+      setPlaying(false)
     } finally {
       setBusy(false)
     }
@@ -59,13 +64,13 @@ export default function App() {
         <p className="brand">Stillroom</p>
         <h1 className="title">Build a weather of your own</h1>
         <p className="lede">
-          Layer rain, fire, wind and night until the room feels right. Sounds are synthesized in
-          your browser — nothing leaves the machine.
+          Layer rain, fire, wind and night until the room feels right. Real ambient loops, mixed
+          entirely in your browser.
         </p>
 
         <div className="cta">
           <button className="play" type="button" onClick={toggle} disabled={busy}>
-            {playing ? 'Pause' : 'Listen'}
+            {busy && !playing ? 'Loading…' : playing ? 'Pause' : 'Listen'}
           </button>
           <label className="master">
             <span>Master</span>
@@ -79,22 +84,23 @@ export default function App() {
             />
           </label>
         </div>
+        {error ? <p className="error">{error}</p> : null}
       </header>
 
       <section className="presets" aria-label="Presets">
         <button
           type="button"
-          onClick={() => preset({ rain: 0.55, thunder: 0.25, wind: 0.2 })}
+          onClick={() => preset({ rain: 0.55, roof: 0.2, wind: 0.25 })}
         >
           Storm window
         </button>
-        <button type="button" onClick={() => preset({ fire: 0.65, rain: 0.3, night: 0.15 })}>
+        <button type="button" onClick={() => preset({ fire: 0.65, rain: 0.35, night: 0.2 })}>
           Cabin rain
         </button>
-        <button type="button" onClick={() => preset({ ocean: 0.6, wind: 0.35, birds: 0.2 })}>
+        <button type="button" onClick={() => preset({ ocean: 0.6, wind: 0.35, birds: 0.25 })}>
           Shore morning
         </button>
-        <button type="button" onClick={() => preset({ stream: 0.5, birds: 0.35, wind: 0.15 })}>
+        <button type="button" onClick={() => preset({ stream: 0.5, birds: 0.4, wind: 0.15 })}>
           Forest creek
         </button>
         <button type="button" onClick={clear}>
@@ -114,7 +120,9 @@ export default function App() {
       </main>
 
       <footer className="foot">
-        <span>Procedural Web Audio · mix saved locally</span>
+        <span>
+          Loops CC0 via SpritePilot · mix saved locally
+        </span>
       </footer>
     </div>
   )
